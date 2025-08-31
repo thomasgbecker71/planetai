@@ -1,0 +1,1023 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "IDA Server - Process Image API",
+    "description": "This describes the Process Image Service API of the IDA Server.",
+    "version": "2.0",
+    "contact": {
+      "name": "Planet AI GmbH",
+      "url": "https://planet-ai.com/",
+      "email": "support@planet-ai.com"
+    }
+  },
+  "tags": [
+    {
+      "name": "ProcessImageV2"
+    }
+  ],
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "paths": {
+    "/api/rpc/process-image/v2/cancel-process": {
+      "post": {
+        "summary": "Method to cancel a processing job (identified by the process marker).",
+        "operationId": "ProcessImageV2_CancelProcess",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/process_image.v2.ServerResponse"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/process_image.v2.CancelProcessRequest"
+            }
+          }
+        ],
+        "tags": [
+          "ProcessImageV2"
+        ]
+      }
+    },
+    "/api/rpc/process-image/v2/check-routing-sheet": {
+      "post": {
+        "summary": "checks whether a routing sheet is free from basic discrepancies and might\nwork on the current running IDA Server.",
+        "operationId": "ProcessImageV2_CheckRoutingSheet",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/process_image.v2.CheckRoutingSheetResponse"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/process_image.v2.CheckRoutingSheetRequest"
+            }
+          }
+        ],
+        "tags": [
+          "ProcessImageV2"
+        ]
+      }
+    },
+    "/api/rpc/process-image/v2/get-contingent": {
+      "post": {
+        "summary": "Method to request contingent from IDA license server for a given feature ID.",
+        "operationId": "ProcessImageV2_GetContingent",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/process_image.v2.GetContingentResponse"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/process_image.v2.GetContingentRequest"
+            }
+          }
+        ],
+        "tags": [
+          "ProcessImageV2"
+        ]
+      }
+    },
+    "/api/rpc/process-image/v2/get-healthcheck": {
+      "post": {
+        "summary": "Returns an overview of threads and queues from initialized modules in\naddition to server statistics.",
+        "operationId": "ProcessImageV2_GetHealthcheck",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/process_image.v2.GetHealthcheckResponse"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/process_image.v2.GetHealthcheckRequest"
+            }
+          }
+        ],
+        "tags": [
+          "ProcessImageV2"
+        ]
+      }
+    },
+    "/api/rpc/process-image/v2/get-log-file": {
+      "post": {
+        "summary": "Returns a log file identified by its filename;\nonly allowed in user mode only for admin and superuser.",
+        "operationId": "ProcessImageV2_GetLogFile",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/process_image.v2.GetLogFileResponse"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/process_image.v2.GetLogFileRequest"
+            }
+          }
+        ],
+        "tags": [
+          "ProcessImageV2"
+        ]
+      }
+    },
+    "/api/rpc/process-image/v2/get-server-information": {
+      "post": {
+        "summary": "Returns basic information about the IDA server.",
+        "operationId": "ProcessImageV2_GetServerInformation",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/process_image.v2.GetServerInformationResponse"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/process_image.v2.GetServerInformationRequest"
+            }
+          }
+        ],
+        "tags": [
+          "ProcessImageV2"
+        ]
+      }
+    },
+    "/api/rpc/process-image/v2/list-log-file-names": {
+      "post": {
+        "summary": "Returns the names of all log files in folder 'log' in the working directory\nof the IDA server;\nonly allowed in user mode only for admin and superuser.",
+        "operationId": "ProcessImageV2_ListLogFileNames",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/process_image.v2.ListLogFileNamesResponse"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/process_image.v2.ListLogFileNamesRequest"
+            }
+          }
+        ],
+        "tags": [
+          "ProcessImageV2"
+        ]
+      }
+    },
+    "/api/rpc/process-image/v2/list-model-infos": {
+      "post": {
+        "summary": "Returns a list of model information for all models configured on the IDA Server.",
+        "operationId": "ProcessImageV2_ListModelInfos",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/process_image.v2.ListModelInfosResponse"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/process_image.v2.ListModelInfosRequest"
+            }
+          }
+        ],
+        "tags": [
+          "ProcessImageV2"
+        ]
+      }
+    },
+    "/api/rpc/process-image/v2/list-module-labels": {
+      "post": {
+        "summary": "returns a list of labels of all modules that are configured for the IDA Server.",
+        "operationId": "ProcessImageV2_ListModuleLabels",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/process_image.v2.ListModuleLabelsResponse"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/process_image.v2.ListModuleLabelsRequest"
+            }
+          }
+        ],
+        "tags": [
+          "ProcessImageV2"
+        ]
+      }
+    },
+    "/api/rpc/process-image/v2/list-modules": {
+      "post": {
+        "summary": "returns a list of all available modules configured on the IDA Server.",
+        "operationId": "ProcessImageV2_ListModules",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/process_image.v2.ListModulesResponse"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/process_image.v2.ListModulesRequest"
+            }
+          }
+        ],
+        "tags": [
+          "ProcessImageV2"
+        ]
+      }
+    },
+    "/api/rpc/process-image/v2/process-image": {
+      "post": {
+        "summary": "Method to send image or pai-file to the IDA-Server to be processed.",
+        "operationId": "ProcessImageV2_ProcessImage",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/process_image.v2.ProcessImageResponse"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/process_image.v2.ProcessImageRequest"
+            }
+          }
+        ],
+        "tags": [
+          "ProcessImageV2"
+        ]
+      }
+    },
+    "/api/rpc/process-image/v2/test-connection": {
+      "post": {
+        "summary": "Method to test the connection to the server;\nreturns status code 200 - OK when a connection can be established.",
+        "operationId": "ProcessImageV2_TestConnection",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/process_image.v2.ServerResponse"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/process_image.v2.TestConnectionRequest"
+            }
+          }
+        ],
+        "tags": [
+          "ProcessImageV2"
+        ]
+      }
+    },
+    "/api/rpc/process-image/v2/upload-model": {
+      "post": {
+        "summary": "Method to upload a model to the IDA-Server.",
+        "operationId": "ProcessImageV2_UploadModel",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/process_image.v2.UploadModelResponse"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/process_image.v2.UploadModelRequest"
+            }
+          }
+        ],
+        "tags": [
+          "ProcessImageV2"
+        ]
+      }
+    }
+  },
+  "definitions": {
+    "process_image.v2.Authentication": {
+      "type": "object",
+      "properties": {
+        "login": {
+          "type": "string",
+          "example": "admin"
+        },
+        "password": {
+          "type": "string",
+          "example": "password"
+        }
+      },
+      "description": "Login and password for user authentication when server is in user-mode;\nonly required to be set in user-mode otherwise fields are ignored.",
+      "title": "Authentication"
+    },
+    "process_image.v2.CancelProcessRequest": {
+      "type": "object",
+      "properties": {
+        "authentication": {
+          "$ref": "#/definitions/process_image.v2.Authentication"
+        },
+        "processMarker": {
+          "type": "string"
+        }
+      },
+      "title": "CancelProcessRequest"
+    },
+    "process_image.v2.CheckRoutingSheetRequest": {
+      "type": "object",
+      "properties": {
+        "authentication": {
+          "$ref": "#/definitions/process_image.v2.Authentication"
+        },
+        "routingSheet": {
+          "type": "string"
+        }
+      },
+      "title": "CheckRoutingSheetRequest"
+    },
+    "process_image.v2.CheckRoutingSheetResponse": {
+      "type": "object",
+      "properties": {
+        "response": {
+          "$ref": "#/definitions/process_image.v2.ServerResponse"
+        },
+        "validity": {
+          "type": "boolean"
+        },
+        "message": {
+          "type": "string"
+        }
+      },
+      "title": "CheckRoutingSheetResponse"
+    },
+    "process_image.v2.GetContingentRequest": {
+      "type": "object",
+      "properties": {
+        "authentication": {
+          "$ref": "#/definitions/process_image.v2.Authentication"
+        },
+        "featureID": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "title": "GetContingentRequest"
+    },
+    "process_image.v2.GetContingentResponse": {
+      "type": "object",
+      "properties": {
+        "response": {
+          "$ref": "#/definitions/process_image.v2.ServerResponse"
+        },
+        "contingent": {
+          "type": "string",
+          "format": "int64"
+        }
+      },
+      "title": "GetContingentResponse"
+    },
+    "process_image.v2.GetHealthcheckRequest": {
+      "type": "object",
+      "properties": {
+        "authentication": {
+          "$ref": "#/definitions/process_image.v2.Authentication"
+        }
+      },
+      "title": "GetHealthcheckRequest"
+    },
+    "process_image.v2.GetHealthcheckResponse": {
+      "type": "object",
+      "properties": {
+        "response": {
+          "$ref": "#/definitions/process_image.v2.ServerResponse"
+        },
+        "healthcheck": {
+          "type": "string"
+        }
+      },
+      "title": "GetHealthcheckResponse"
+    },
+    "process_image.v2.GetLogFileRequest": {
+      "type": "object",
+      "properties": {
+        "authentication": {
+          "$ref": "#/definitions/process_image.v2.Authentication"
+        },
+        "fileName": {
+          "type": "string"
+        }
+      },
+      "title": "GetLogFileRequest"
+    },
+    "process_image.v2.GetLogFileResponse": {
+      "type": "object",
+      "properties": {
+        "response": {
+          "$ref": "#/definitions/process_image.v2.ServerResponse"
+        },
+        "logFileLine": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "title": "GetLogFileResponse"
+    },
+    "process_image.v2.GetServerInformationRequest": {
+      "type": "object",
+      "title": "GetServerInformationRequest"
+    },
+    "process_image.v2.GetServerInformationResponse": {
+      "type": "object",
+      "properties": {
+        "response": {
+          "$ref": "#/definitions/process_image.v2.ServerResponse"
+        },
+        "serverVersion": {
+          "type": "string"
+        },
+        "userModeStatus": {
+          "type": "boolean"
+        },
+        "isWorkflowRunning": {
+          "type": "boolean"
+        },
+        "workflowId": {
+          "type": "string"
+        },
+        "charMapLine": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "title": "Returns the character map (used to decode perception matrices in database search)"
+        }
+      },
+      "title": "GetServerInformationResponse"
+    },
+    "process_image.v2.ListLogFileNamesRequest": {
+      "type": "object",
+      "properties": {
+        "authentication": {
+          "$ref": "#/definitions/process_image.v2.Authentication"
+        }
+      },
+      "title": "ListLogFileNamesRequest"
+    },
+    "process_image.v2.ListLogFileNamesResponse": {
+      "type": "object",
+      "properties": {
+        "response": {
+          "$ref": "#/definitions/process_image.v2.ServerResponse"
+        },
+        "logFileNames": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "title": "ListLogFileNamesResponse"
+    },
+    "process_image.v2.ListModelInfosRequest": {
+      "type": "object",
+      "properties": {
+        "authentication": {
+          "$ref": "#/definitions/process_image.v2.Authentication"
+        }
+      },
+      "title": "ListModelInfosRequest"
+    },
+    "process_image.v2.ListModelInfosResponse": {
+      "type": "object",
+      "properties": {
+        "response": {
+          "$ref": "#/definitions/process_image.v2.ServerResponse"
+        },
+        "modelInfo": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/process_image.v2.ModelInfo"
+          }
+        }
+      },
+      "title": "ListModelInfosResponse"
+    },
+    "process_image.v2.ListModuleLabelsRequest": {
+      "type": "object",
+      "properties": {
+        "authentication": {
+          "$ref": "#/definitions/process_image.v2.Authentication"
+        }
+      },
+      "title": "ListModuleLabelsRequest"
+    },
+    "process_image.v2.ListModuleLabelsResponse": {
+      "type": "object",
+      "properties": {
+        "response": {
+          "$ref": "#/definitions/process_image.v2.ServerResponse"
+        },
+        "moduleLabel": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "title": "ListModuleLabelsResponse"
+    },
+    "process_image.v2.ListModulesRequest": {
+      "type": "object",
+      "properties": {
+        "authentication": {
+          "$ref": "#/definitions/process_image.v2.Authentication"
+        }
+      },
+      "title": "ListModulesRequest"
+    },
+    "process_image.v2.ListModulesResponse": {
+      "type": "object",
+      "properties": {
+        "response": {
+          "$ref": "#/definitions/process_image.v2.ServerResponse"
+        },
+        "module": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/process_image.v2.Module"
+          }
+        }
+      },
+      "title": "ListModulesResponse"
+    },
+    "process_image.v2.ModelInfo": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "$ref": "#/definitions/process_image.v2.ModelType"
+        },
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "customJson": {
+          "type": "string"
+        }
+      },
+      "title": "ModelInfo"
+    },
+    "process_image.v2.ModelType": {
+      "type": "string",
+      "enum": [
+        "UNDEFINED_MODEL_TYPE",
+        "MODEL_BARCODE_EXTRACTION",
+        "MODEL_DOCUMENT_CLASSIFICATION",
+        "MODEL_DOCUMENT_CLASSIFICATION_BAG_OF_WORDS",
+        "MODEL_ENTITY_POSTPROCESSING",
+        "MODEL_EXTRACTION_ASSISTANT_KEY_VALUE",
+        "MODEL_KEY_VALUE_EXTRACTION",
+        "MODEL_NAMED_ENTITY_RECOGNITION",
+        "MODEL_PAGE_CLASSIFICATION",
+        "MODEL_PAGE_CLASSIFICATION_BAG_OF_WORDS",
+        "MODEL_RECOGNITION_DECODER",
+        "MODEL_RECOGNITION_READING_NET",
+        "MODEL_RECOGNITION_TEXTFINDER",
+        "MODEL_TABLE_EXTRACTION",
+        "MODEL_DOCUMENT_SPLIT",
+        "MODEL_LLM_CONFIG"
+      ],
+      "default": "UNDEFINED_MODEL_TYPE",
+      "title": "ModelType"
+    },
+    "process_image.v2.Module": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "$ref": "#/definitions/process_image.v2.ModuleType"
+        },
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "paramsJson": {
+          "type": "string"
+        }
+      },
+      "title": "Module"
+    },
+    "process_image.v2.ModuleType": {
+      "type": "string",
+      "enum": [
+        "UNDEFINED_MODULE_TYPE",
+        "LOAD",
+        "RECOGNITION",
+        "DOCUMENT_CLASSIFICATION",
+        "PAGE_CLASSIFICATION",
+        "DOCUMENT_CLASSIFICATION_BAG_OF_WORDS",
+        "PAGE_CLASSIFICATION_BAG_OF_WORDS",
+        "NAMED_ENTITY_RECOGNITION",
+        "KEY_VALUE_EXTRACTION",
+        "EXTRACTION_ASSISTANT_KEY_VALUE",
+        "ENTITY_POSTPROCESSING",
+        "TABLE_EXTRACTION",
+        "SWITCH_CLASSIFICATION",
+        "WRITE_JSON_PROCESS",
+        "WRITE_JSON_PAI_FILE",
+        "WRITE_JSON_SEARCH_STORAGE",
+        "WRITE_PDF",
+        "WRITE_HOCR",
+        "DOCUMENT_SPLIT_PAGE",
+        "DOCUMENT_SPLIT_NET",
+        "DOCUMENT_SPLIT_PC",
+        "ENTITY_FINDER",
+        "LLM_EXTRACTION",
+        "LLM_GENERATIVE",
+        "BINARIZATION",
+        "CROPPING",
+        "WRITE_TIFF",
+        "REDACTION",
+        "PAGE_CLASSIFICATION_CONTEXT_FREE",
+        "LLM_INVOICE"
+      ],
+      "default": "UNDEFINED_MODULE_TYPE",
+      "title": "ModuleType"
+    },
+    "process_image.v2.OutputType": {
+      "type": "string",
+      "enum": [
+        "UNKNOWN",
+        "PDF",
+        "JSON_PAI_FILE",
+        "JSON_PROCESS",
+        "JSON_SEARCH",
+        "HOCR",
+        "PDF_SPLIT",
+        "JSON_PAI_FILE_SPLIT",
+        "HOCR_SPLIT",
+        "TIFF",
+        "TIFF_SPLIT"
+      ],
+      "default": "UNKNOWN",
+      "description": "Possible output types.\n\n - PDF: PDF output (bytes)\n - JSON_PAI_FILE: JSON file in PLANET AI standard format (PAI file)\n - JSON_PROCESS: JSON file containing process information\n - JSON_SEARCH: JSON file containing process information and PAI file information; used for\nstorage in search database\n - HOCR: String output file complying with hOCR standard\n - PDF_SPLIT: PDF output corresponding to one part of a split input document; it is\nequivalent to \"PDF\" in case a document split module was active\n - JSON_PAI_FILE_SPLIT: JSON file in PLANET AI standard format (PAI file) corresponding to one part\nof a split input document; it is equivalent to \"JSON_PAI_FILE\" in case a\ndocument split module was active\n - HOCR_SPLIT: String output file complying with hOCR standard corresponding to one part\nof a split input document; it is equivalent to \"HOCR\" in case a document\nsplit module was active",
+      "title": "OutputType"
+    },
+    "process_image.v2.ProcessImageRequest": {
+      "type": "object",
+      "properties": {
+        "authentication": {
+          "$ref": "#/definitions/process_image.v2.Authentication"
+        },
+        "processOptions": {
+          "$ref": "#/definitions/process_image.v2.ProcessOptions"
+        },
+        "routingSheetJson": {
+          "type": "string",
+          "title": "list and configuration of modules that the given image and/or PAI file are\nto be processed by"
+        },
+        "imageBytes": {
+          "type": "string",
+          "format": "byte",
+          "description": "Deprecated in favor of chunkedImageBytes. At most one of the two fields\nmust be set."
+        },
+        "paiFile": {
+          "type": "string"
+        },
+        "routingSheetLabelList": {
+          "$ref": "#/definitions/process_image.v2.RoutingSheetLabelsList",
+          "description": "Alternatively to sending a full routing sheet, a list of module labels can\nbe given; the routing sheet is then created internally.\nIgnored when routing sheetJson is set."
+        },
+        "chunkedImageBytes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "byte"
+          },
+          "description": "The bytes of the optional non-PaiFile input document, divided into chunks\nat the discretion of the client. If the client chooses not to divide, this\nfield contains a single chunk with all the document's bytes."
+        },
+        "desiredChunkSizeForResponseBytes": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Controls the chunking of binary fields in response messages.\n\nAny legal nonzero value (opt-in) disables population of deprecated singular\nfields of type \"bytes\" and enables population of \"chunked\" fields of type\n\"repeated bytes\" in the response.\n\nA positive value specifies the exact chunk size, except for the last chunk\nwhich may be smaller. In addition, two special values are defined: The\nvalue 0 (missing opt-in) is reserved for clients that expect binary\nresponse data in the deprecated singular fields of type \"bytes\". The opt-in\nvalue -1 indicates that the client did migrate to the new \"chunked\" fields,\nbut still prefers a single chunk with all binary data at once.\n\nTypical gRPC clients should set this field to the magic value -1 and make\nsure to read from the \"chunked\" repeated fields instead of the deprecated\nsingular fields. Positive values are useful if the response shall be\nrepresented as JSON, where binary values are mapped to Base64-encoded JSON\nstrings: Instead of a single JSON string that may exceed implementation\nlimits due to its large size, chunking produces an array of JSON strings\nthat can have the optimum size for simple processing."
+        }
+      },
+      "title": "ProcessImageRequest"
+    },
+    "process_image.v2.ProcessImageResponse": {
+      "type": "object",
+      "properties": {
+        "response": {
+          "$ref": "#/definitions/process_image.v2.ServerResponse"
+        },
+        "processOutputString": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/process_image.v2.ProcessOutputString"
+          }
+        },
+        "processOutputBytes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/process_image.v2.ProcessOutputBytes"
+          }
+        }
+      },
+      "title": "ProcessImageResponse"
+    },
+    "process_image.v2.ProcessOptions": {
+      "type": "object",
+      "properties": {
+        "fileId": {
+          "type": "string",
+          "description": "A unique process identifier (e.g. UUID) that will be used as ID of the PAI File\nand in most log messages;\nis overwritten by the fileId in the paifile if one is given;\nif not set and no PAI file is given, a random UUID is chosen."
+        },
+        "processMarker": {
+          "type": "string",
+          "description": "ID to mark the process;\nrequired to be unique within all current processes (e.g. UUID);\ncan be used to cancel the process;\nif not set, a random UUID is chosen."
+        },
+        "fileOrigin": {
+          "type": "string",
+          "description": "The location and name of the file (e.g. path); used in log messages."
+        },
+        "timeout": {
+          "type": "string",
+          "format": "int64",
+          "description": "Timeout in milliseconds. The default is 1200000 (ms)."
+        },
+        "weekId": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Tag for a period  of time (e.g. in which the file has been received/processed/...)\nto speed up search in big data sets.\nDefault is a week ID (yyyyww) of the week in which the file is processed."
+        },
+        "pageCountMax": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Maximal accepted number of pages in one file. Files with more pages are\nrejected."
+        },
+        "pageIdxsToProcess": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "title": "List of pages to be processed. First page starts with ID 0, second has ID 1 etc.\nConvention: Empty means that all pages are being processed.\nThe default is empty (= all pages)"
+        }
+      },
+      "title": "ProcessOptions"
+    },
+    "process_image.v2.ProcessOutputBytes": {
+      "type": "object",
+      "properties": {
+        "byteOutput": {
+          "type": "string",
+          "format": "byte",
+          "description": "Deprecated in favor of chunkedByteOutput. The IDA Server will set either\nthis field or the new field, depending on the opt-in choice of the client.\n\nIf the opt-in field is zero (which is the default), this field is nonempty."
+        },
+        "moduleId": {
+          "type": "string"
+        },
+        "moduleLabel": {
+          "type": "string"
+        },
+        "outputType": {
+          "$ref": "#/definitions/process_image.v2.OutputType"
+        },
+        "firstRootPageIdx": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "chunkedByteOutput": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "byte"
+          },
+          "description": "The bytes of the output document, divided into chunks based on the\nclient-provided opt-in field in the corresponding request. Has at least one\nitem (even if that item is empty) if the client chooses to opt-in.\n\nIf the opt-in field is zero (which is the default), this field is empty."
+        }
+      },
+      "description": "Bytes output as defined in a module of type WRITE_PDF.\nOne object of ProcessOutputBytes per WRITE_PDF module in the routing sheet is\ngenerated and returned by the IDA server.",
+      "title": "ProcessOutputBytes"
+    },
+    "process_image.v2.ProcessOutputString": {
+      "type": "object",
+      "properties": {
+        "stringOutput": {
+          "type": "string"
+        },
+        "moduleId": {
+          "type": "string"
+        },
+        "moduleLabel": {
+          "type": "string"
+        },
+        "outputType": {
+          "$ref": "#/definitions/process_image.v2.OutputType"
+        },
+        "firstRootPageIdx": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "description": "String output as defined in a module of type WRITE_JSON.\nOne object of ProcessOutputString per WRITE_JSON module in the routing sheet is\ngenerated and returned by the IDA server.",
+      "title": "ProcessOutputString"
+    },
+    "process_image.v2.ResultStatus": {
+      "type": "string",
+      "enum": [
+        "NO_RESULT",
+        "PARTIAL",
+        "COMPLETE"
+      ],
+      "default": "NO_RESULT",
+      "title": "ResultStatus"
+    },
+    "process_image.v2.RoutingSheetLabelsList": {
+      "type": "object",
+      "properties": {
+        "moduleLabel": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "title": "RoutingSheetLabelsList"
+    },
+    "process_image.v2.ServerResponse": {
+      "type": "object",
+      "properties": {
+        "statusCode": {
+          "type": "integer",
+          "format": "int32",
+          "description": "httpStatusCode",
+          "title": "http error code and message; possible an additional process error code and description, e.g.\n\tstatus code: \t  200; message: OK; process error code: 0; description: complete\n\tstatus code:\t  403; Forbidden; description: too many password mistrials\n\tstatus code:\t  500; Internal Server Error; description: database error"
+        },
+        "message": {
+          "type": "string",
+          "title": "httpMessage"
+        },
+        "processReturnCode": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "description": {
+          "type": "string",
+          "title": "description of processReturnCode"
+        },
+        "detailedInformation": {
+          "type": "string",
+          "title": "detailed information on processReturnCode"
+        },
+        "resultStatus": {
+          "$ref": "#/definitions/process_image.v2.ResultStatus"
+        }
+      },
+      "title": "ServerResponse"
+    },
+    "process_image.v2.TestConnectionRequest": {
+      "type": "object",
+      "title": "TestConnectionRequest"
+    },
+    "process_image.v2.UploadModelRequest": {
+      "type": "object",
+      "properties": {
+        "authentication": {
+          "$ref": "#/definitions/process_image.v2.Authentication"
+        },
+        "modelBytes": {
+          "type": "string",
+          "format": "byte",
+          "description": "Deprecated in favor of chunkedModelBytes. Exactly one of the two fields\nmust be set."
+        },
+        "type": {
+          "$ref": "#/definitions/process_image.v2.ModelType"
+        },
+        "label": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "customJson": {
+          "type": "string"
+        },
+        "chunkedModelBytes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "byte"
+          },
+          "description": "The bytes of the model file, divided into chunks at the discretion of the\nclient. If the client chooses not to divide, this field contains a single\nchunk with all the model file's bytes."
+        }
+      },
+      "title": "UploadModelRequest"
+    },
+    "process_image.v2.UploadModelResponse": {
+      "type": "object",
+      "properties": {
+        "response": {
+          "$ref": "#/definitions/process_image.v2.ServerResponse"
+        },
+        "modelId": {
+          "type": "string"
+        }
+      },
+      "title": "UploadModelResponse"
+    }
+  },
+  "externalDocs": {
+    "description": "Customer Documentation",
+    "url": "https://docs.planet-ai.de/"
+  }
+}

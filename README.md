@@ -27,3 +27,19 @@ See `coding_guidelines.md` for detailed rules. All code must comply with these g
 ---
 
 For more information, see the documentation in each folder and the coding guidelines.
+
+
+## Sample Scripts
+
+
+
+
+## exposing IDA-Server to Internet
+cloudflared tunnel --url http://localhost:8006
+## -> see URL whwere to connect to
+
+
+cloudflared tunnel --config /dev/null --url https://localhost:8006 \
+  --origin-server-name planetai.de \
+  --http-host-header planetai.de \
+  --no-tls-verify
