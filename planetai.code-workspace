@@ -1,0 +1,19 @@
+{
+	"folders": [
+		{"path": "."},
+		{"path": "src"},
+		{"path": "data"},
+		{"path": "scrum"},
+		{"path": "tests"},
+		{"path": "scripts"}
+	],
+	"settings": {
+		"python.testing.unittestEnabled": false,
+		"python.testing.pytestEnabled": true,
+		"python.testing.pytestArgs": ["tests"],
+		"files.exclude": {
+			"**/__pycache__": true,
+			"**/*.pyc": true
+		}
+	}
+}
